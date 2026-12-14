@@ -49,7 +49,9 @@ Results are cached for five minutes per tab.
 2. Optional: under *Settings, Environment Variables*, add `LEETCODE_SESSION` and `CODECHEF_API_KEY` (see `.env.example`). Never prefix secrets with `VITE_`.
 3. If the production domain is not `https://sarthakparkale.vercel.app`, change `siteUrl` in `src/data/metadata.js`, then update `public/robots.txt` and `public/sitemap.xml`.
 
-`vercel.json` routes `/api/*` to the functions and everything else to `index.html`.
+`vercel.json` sets the security headers (a Content-Security-Policy that allows only this site plus `https://codeforces.com` for the browser's rating fetch, `X-Frame-Options`, `nosniff`, a referrer policy and a permissions policy) and long cache lifetimes for `/assets`, `/fonts` and `/art`. If you add a script, font, image or API from another origin, add it to the policy or the browser will block it. There is no catch-all rewrite: the page is a single route, so any other path gets `public/404.html` with a real 404 status.
+
+The `/api` functions only answer `GET`, only fetch the handles in `api/_lib.js` (keep them in step with `cp.json`) and send no CORS headers, so other sites cannot use them as a scraper. Server settings come only from environment variables, never from the request. Successful responses are cached at the edge for an hour; on failure they return 502 with a generic message and log the reason.
 
 ## Scripts
 
@@ -80,14 +82,10 @@ A blood pool and a microscope slide are hidden behind the hero name. Moving the 
 
 ## Hidden Cast & Crew scene
 
-The Cast & Crew section hides a night scene in the empty space beside the skill cards: a lone figure seen from behind, sitting on a kerb across from an old cinema under a sodium lamp. The same cursor trail reveals it (`src/components/CastReveal.jsx`, sharing `useTrailMask`). Where it sits depends on the space available, so it is never under a card or behind the heading:
+The Cast & Crew section hides an image behind the skill cards, revealed by the same cursor trail as the hero (`src/components/CastReveal.jsx`, sharing `useTrailMask`). It covers the first two card columns, from the top of the cards to the bottom (one column on phones), and never sits behind the heading.
 
-1. the strip left of the cards on wide screens (at least 180 px wide, e.g. 1900 px windows);
-2. otherwise the empty grid cell next to the last card (e.g. 1440 px, three columns);
-3. on phones, below the heading behind the cards.
-
-- **Source:** `art/cast-night.svg`, an original illustration. To use a photograph made from the same brief instead, save it as `art/cast-night-photo.jpg` (or `.png`/`.webp`) and run `npm run art`. It is cover-cropped to 4:5 and written to `public/art/cast-night.webp`.
-- **Framing:** the portrait image is cropped to the wide section around `FOCUS` in `CastReveal.jsx` (`[0.5, 0.66]` keeps the cinema and the figure in view).
+- **Source:** `public/art/cast-scene.png`, used exactly as supplied: never cropped or stretched. The site loads `public/art/cast-scene.webp`, a lossless copy with identical pixels (about 650 KB instead of 1.1 MB); the PNG is only fetched if WebP fails to decode. After replacing the PNG, recreate the WebP losslessly, e.g. `cwebp -lossless -exact -m 6 cast-scene.png -o cast-scene.webp`.
+- `npm run art` still renders the older night-scene illustration (`art/cast-night.svg`) to `public/art/cast-night.webp`, which the site no longer uses.
 
 ## Motion and accessibility
 
@@ -105,4 +103,4 @@ The Cast & Crew section hides a night scene in the empty space beside the skill 
 
 ## Credits
 
-Fonts: Anton (self-hosted in `public/fonts`), Source Serif 4, Inter and Special Elite (`@fontsource/special-elite`, used only when the artwork is rendered), all under the SIL Open Font License 1.1.
+Fonts: Anton, Source Serif 4 and Inter (all self-hosted in `public/fonts`, latin subset), and Special Elite (`@fontsource/special-elite`, used only when the artwork is rendered), all under the SIL Open Font License 1.1.
