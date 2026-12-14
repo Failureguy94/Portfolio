@@ -7,7 +7,7 @@ const summary = `Codeforces ${cp.codeforces.rating}, CodeChef ${cp.codechef.star
 
 export const siteMeta = {
   title: `${profile.name} · Software internships · ${profile.college}`,
-  description: `${profile.name}, B.Tech CSE (${profile.batch}) at ${profile.college}. Projects in investigation tools and Solana. ${summary} Open to internships.`,
+  description: `${profile.name}, B.Tech CSE (${profile.batch}) at ${profile.college}. Projects in trading systems, Solana and digital wellbeing. ${summary} Open to internships.`,
   ogTitle: `${profile.name}: a feature presentation`,
   ogDescription: `Projects, competitive programming numbers and contact for ${profile.name}, ${profile.college}. ${summary}`,
   ogImage: `${siteUrl}/og.png`,

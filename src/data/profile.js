@@ -20,7 +20,7 @@ export const profile = {
 
 // Hero caption, set like a subtitle on the letterbox bar.
 export const heroCaption =
-  'I build investigation tools and on-chain products, and I’m looking for a software internship.'
+  'I build trading systems, on-chain products and focus tools, and I’m looking for a software internship.'
 
 // Opening credits: small, centred, cut in one line at a time.
 export const openingCredits = [

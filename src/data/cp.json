@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-10-11",
+  "lastUpdated": "2026-12-14",
   "codeforces": {
     "handle": "Sarthak14313",
     "profileUrl": "https://codeforces.com/profile/Sarthak14313",
@@ -187,8 +187,8 @@
     "handle": "sarthak14313",
     "profileUrl": "https://www.codechef.com/users/sarthak14313",
     "stars": 3,
-    "rating": 1636,
-    "maxRating": 1636,
+    "rating": 1639,
+    "maxRating": 1639,
     "history": [
       {
         "t": 1726072206,
@@ -377,8 +377,13 @@
       },
       {
         "t": 1793809802,
-        "rating": 1623,
+        "rating": 1624,
         "name": "Starters 263 (Rated)"
+      },
+      {
+        "t": 1796833802,
+        "rating": 1639,
+        "name": "Starters 268(Rated)"
       }
     ]
   },
@@ -388,7 +393,7 @@
     "rating": 1640,
     "maxRating": 1640,
     "ratingAsOf": "2026-11-09",
-    "solved": 400,
+    "solved": 789,
     "solvedIsFloor": true,
     "history": [
       {
