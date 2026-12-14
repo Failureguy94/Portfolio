@@ -18,7 +18,7 @@ async function load(signal) {
     fetch(`${API}/user.info?handles=${handle}`, { signal }),
     fetch(`${API}/user.rating?handle=${handle}`, { signal }),
     // counted server-side; a failure here keeps the snapshot number
-    fetch(`/api/codeforces?handle=${handle}`, { signal })
+    fetch('/api/codeforces', { signal })
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => j?.solved ?? cp.codeforces.solved)
       .catch(() => cp.codeforces.solved),

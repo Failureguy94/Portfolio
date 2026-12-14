@@ -1,18 +1,11 @@
-export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*')
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end()
-  }
+import { HANDLES, UA, allowGet, fail, ok } from './_lib.js'
 
-  const queryParams = req.query || {}
-  const username = queryParams.username || 'sarthak0703y'
-  const sessionToken =
-    process.env.LEETCODE_SESSION ||
-    process.env.VITE_LEETCODE_SESSION ||
-    process.env.VITE_LEETCODE_API_KEY ||
-    (req.headers?.authorization ? req.headers.authorization.replace(/^Bearer\s+/i, '') : '')
+export default async function handler(req, res) {
+  if (!allowGet(req, res)) return
+
+  const username = HANDLES.leetcode
+  // server-side only: never taken from the request
+  const sessionToken = process.env.LEETCODE_SESSION || ''
 
   const query = `query getUserProfile($username: String!) {
     matchedUser(username: $username) {
@@ -33,7 +26,7 @@ export default async function handler(req, res) {
 
   const headers = {
     'Content-Type': 'application/json',
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+    'User-Agent': UA,
   }
   if (sessionToken) {
     headers['Cookie'] = `LEETCODE_SESSION=${sessionToken}`
@@ -74,7 +67,7 @@ export default async function handler(req, res) {
       if (item.difficulty === 'Hard') hard = item.count
     }
 
-    return res.status(200).json({
+    return ok(res, {
       handle: username,
       solved,
       easy,
@@ -83,10 +76,8 @@ export default async function handler(req, res) {
       ranking,
       rating,
       contestHistory,
-      authenticated: Boolean(sessionToken),
-      source: 'live',
     })
   } catch (err) {
-    return res.status(500).json({ error: err.message, source: 'fallback' })
+    return fail(res, 'leetcode', err)
   }
 }

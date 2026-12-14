@@ -1,4 +1,4 @@
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
+import { HANDLES, UA, allowGet, fail, ok } from './_lib.js'
 
 // The public profile page embeds every rated contest as `var all_rating = [...]`.
 function parseHistory(html) {
@@ -35,20 +35,12 @@ async function historyFromPage(handle) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*')
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS')
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end()
-  }
+  if (!allowGet(req, res)) return
 
-  const queryParams = req.query || {}
-  const handle = queryParams.handle || 'sarthak14313'
-  const token =
-    process.env.CODECHEF_API_KEY ||
-    process.env.VITE_CODECHEF_API_KEY ||
-    process.env.VITE_CODECHEF_TOKEN ||
-    (req.headers?.authorization ? req.headers.authorization.replace(/^Bearer\s+/i, '') : '')
+  const handle = HANDLES.codechef
+  // Server-side setting only. It is never read from the request: a URL here is fetched by
+  // the function, so taking it from a caller would let anyone make this server fetch any URL.
+  const token = process.env.CODECHEF_API_KEY || ''
 
   const isUrl = Boolean(token && /^https?:\/\//i.test(token.trim()))
 
@@ -73,7 +65,7 @@ export default async function handler(req, res) {
           const apiRes = await fetch(targetUrl, {
             headers: {
               Accept: 'application/json',
-              'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+              'User-Agent': UA,
             },
           })
           if (!apiRes.ok) continue
@@ -95,7 +87,7 @@ export default async function handler(req, res) {
             const contests = json?.data?.totalContests ?? json?.profile?.totalContests ?? null
             const totalSolved = json?.data?.totalSolved ?? json?.profile?.totalSolved ?? null
 
-            return res.status(200).json({
+            return ok(res, {
               handle,
               rating: Math.round(Number(rawRating)),
               maxRating: Math.round(Number(rawMax)),
@@ -103,8 +95,6 @@ export default async function handler(req, res) {
               contests,
               totalSolved,
               history: await historyFromPage(handle),
-              authenticated: true,
-              source: 'live',
             })
           }
         } catch {
@@ -127,15 +117,13 @@ export default async function handler(req, res) {
         if (user) {
           const rawStars = user.stars
           const starsNum = parseInt(String(rawStars).replace('★', ''), 10) || null
-          return res.status(200).json({
+          return ok(res, {
             handle,
             rating: user.currentRating,
             maxRating: user.highestRating,
             stars: starsNum,
             contests: null,
             history: await historyFromPage(handle),
-            authenticated: true,
-            source: 'live',
           })
         }
       }
@@ -153,17 +141,15 @@ export default async function handler(req, res) {
     }
     const rating = parseInt(ratingMatch[1], 10)
 
-    return res.status(200).json({
+    return ok(res, {
       handle,
       rating,
       maxRating: highestMatch ? parseInt(highestMatch[1], 10) : rating,
       stars: starCount || null,
       contests: null,
       history: parseHistory(html),
-      authenticated: Boolean(token),
-      source: 'live',
     })
   } catch (err) {
-    return res.status(500).json({ error: err.message, source: 'fallback' })
+    return fail(res, 'codechef', err)
   }
 }

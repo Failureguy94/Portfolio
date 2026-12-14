@@ -10,7 +10,7 @@ const fallback = {
 }
 
 async function load(signal) {
-  const res = await fetch(`/api/leetcode?username=${encodeURIComponent(cp.leetcode.handle)}`, { signal })
+  const res = await fetch('/api/leetcode', { signal })
   const json = await res.json()
   if (!res.ok || json.error || !json.solved) throw new Error('LeetCode unavailable')
   // LeetCode's public API may not report a contest rating; cp.json then holds the real one

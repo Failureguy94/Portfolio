@@ -11,7 +11,7 @@ const fallback = {
 }
 
 async function load(signal) {
-  const res = await fetch(`/api/codechef?handle=${encodeURIComponent(cp.codechef.handle)}`, { signal })
+  const res = await fetch('/api/codechef', { signal })
   const json = await res.json()
   if (!res.ok || json.error || !json.rating) throw new Error('CodeChef unavailable')
   return {
