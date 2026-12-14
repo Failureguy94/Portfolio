@@ -69,6 +69,7 @@ export function RatingChart({ series, title }) {
     .map((s) => {
       const a = s.points[0]
       const b = s.points.at(-1)
+      if (s.points.length === 1) return `${s.name}: rated ${a.rating} in ${fmtMonth(a.t)}.`
       return `${s.name}: ${s.points.length} rated contests, ${a.rating} in ${fmtMonth(a.t)} to ${b.rating} in ${fmtMonth(b.t)}.`
     })
     .join(' ')

@@ -390,9 +390,9 @@
   "leetcode": {
     "handle": "sarthak0703y",
     "profileUrl": "https://leetcode.com/u/sarthak0703y/",
-    "rating": 1640,
-    "maxRating": 1640,
-    "ratingAsOf": "2026-11-09",
+    "rating": 1660,
+    "maxRating": 1660,
+    "ratingAsOf": "2026-12-14",
     "solved": 789,
     "solvedIsFloor": true,
     "history": [
@@ -415,6 +415,11 @@
         "t": 1792852200,
         "rating": 1500,
         "name": "Biweekly Contest 194"
+      },
+      {
+        "t": 1796481000,
+        "rating": 1500,
+        "name": "Biweekly Contest 197"
       }
     ]
   }

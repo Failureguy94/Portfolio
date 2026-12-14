@@ -25,5 +25,5 @@ async function load(signal) {
 }
 
 export function useLeetCode() {
-  return useLiveStat('portfolio_lc_v4', fallback, load)
+  return useLiveStat('portfolio_lc_v5', fallback, load)
 }
