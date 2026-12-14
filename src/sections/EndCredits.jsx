@@ -70,7 +70,7 @@ export default function EndCredits() {
         <Reveal delay={120}>
         <a
           href={`mailto:${profile.email}`}
-          className="font-title mt-4 block whitespace-nowrap text-[clamp(1.75rem,6.8vw,7.5rem)] normal-case leading-[0.95] transition-colors duration-300 hover:text-mustard"
+          className="font-title mt-4 block min-h-6 whitespace-nowrap text-[1.5rem] min-[360px]:text-[clamp(1.75rem,6.8vw,7.5rem)] normal-case leading-[0.95] transition-colors duration-300 hover:text-mustard"
           style={{ textTransform: 'none' }}
         >
           {profile.email}

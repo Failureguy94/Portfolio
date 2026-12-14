@@ -47,7 +47,7 @@ export function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-paper/10 bg-ink/70 text-paper backdrop-blur-xl backdrop-saturate-150">
       <nav aria-label="Main" className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 md:px-8">
-        <a href="#top" className="font-title text-[1.35rem] tracking-[0.01em]">
+        <a href="#top" className="py-2 font-title text-[1.35rem] tracking-[0.01em]">
           {profile.name}
         </a>
 

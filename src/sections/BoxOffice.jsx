@@ -146,7 +146,7 @@ export default function BoxOffice() {
                       {r.name}
                       {r.note ? <span className="ml-2 font-serif text-base font-normal italic text-mustard">{r.note}</span> : null}
                     </span>
-                    <ExtLink href={r.url} className="link font-sans text-sm font-semibold">
+                    <ExtLink href={r.url} className="link py-0.5 font-sans text-sm font-semibold">
                       {t.viewProfile}
                       <span className="sr-only"> on {r.name} (opens in a new tab)</span>
                       <span aria-hidden="true"> ↗</span>
