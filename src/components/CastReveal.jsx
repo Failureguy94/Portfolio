@@ -3,7 +3,9 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { useTrailMask } from '../hooks/useTrailMask'
 import { loadAfterFirstPaint } from '../lib/loadArt'
 
-const SRC = ['/art/cast-scene.png'] // used exactly as supplied: never cropped or stretched
+// used exactly as supplied: never cropped or stretched. The WebP is a lossless copy of the PNG
+// (identical pixels, 40% smaller); the PNG is only fetched if WebP fails to decode.
+const SRC = ['/art/cast-scene.webp', '/art/cast-scene.png']
 const GAP = 24 // px kept clear below the heading
 
 // layout position of `el` inside `host` (ignores transforms)
