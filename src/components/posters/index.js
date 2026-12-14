@@ -1,11 +1,11 @@
-import { LensPoster } from './LensPoster'
+import { CairnPoster } from './CairnPoster'
+import { CandlesPoster } from './CandlesPoster'
 import { SignpostPoster } from './SignpostPoster'
-import { SlickPoster } from './SlickPoster'
 import { VaultPoster } from './VaultPoster'
 
 export const posters = {
-  slick: SlickPoster,
+  candles: CandlesPoster,
   vault: VaultPoster,
-  lens: LensPoster,
+  cairn: CairnPoster,
   signpost: SignpostPoster,
 }

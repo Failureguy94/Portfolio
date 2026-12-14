@@ -41,9 +41,9 @@ export const navLinks = [
 // End-credits roll. `lines` are pairs of role and name.
 export const endCredits = [
   { role: 'Written, directed and debugged by', name: 'Sarthak Parkale' },
-  { role: 'Featuring', name: 'SlickSherlock' },
+  { role: 'Featuring', name: 'QuantTrade' },
   { role: '', name: 'Veri Bounty' },
-  { role: '', name: 'DVR/NVR Forensic Analysis Tool' },
+  { role: '', name: 'STOIC' },
   { role: '', name: 'Codekick' },
   { role: 'Ratings supplied by', name: 'Codeforces, CodeChef, LeetCode' },
   { role: 'Produced alongside', name: 'GDG IIIT Nagpur' },

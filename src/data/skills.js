@@ -5,20 +5,21 @@ export const skillGroups = [
   {
     name: 'Languages',
     items: [
-      { name: 'Python', usedIn: ['SlickSherlock', 'DVR/NVR tool'] },
-      { name: 'TypeScript', usedIn: ['SlickSherlock', 'Veri Bounty', 'Codekick'] },
+      { name: 'Python', usedIn: ['QuantTrade'] },
+      { name: 'TypeScript', usedIn: ['QuantTrade', 'Veri Bounty', 'STOIC', 'Codekick'] },
       { name: 'JavaScript', usedIn: ['Veri Bounty', 'Codekick'] },
       { name: 'Rust', usedIn: ['Veri Bounty'] },
+      { name: 'Kotlin', usedIn: ['STOIC'] },
     ],
   },
   {
     name: 'Web',
     items: [
-      { name: 'React', usedIn: ['SlickSherlock', 'Veri Bounty', 'Codekick'] },
-      { name: 'Next.js', usedIn: ['Codekick'] },
+      { name: 'React', usedIn: ['Veri Bounty', 'STOIC', 'Codekick'] },
+      { name: 'Next.js', usedIn: ['QuantTrade', 'STOIC', 'Codekick'] },
+      { name: 'React Native', usedIn: ['STOIC'] },
       { name: 'Express', usedIn: ['Veri Bounty'] },
-      { name: 'FastAPI', usedIn: ['SlickSherlock', 'DVR/NVR tool'] },
-      { name: 'MapLibre', usedIn: ['SlickSherlock'] },
+      { name: 'FastAPI', usedIn: ['QuantTrade'] },
     ],
   },
   {
@@ -32,10 +33,10 @@ export const skillGroups = [
   {
     name: 'Tools',
     items: [
+      { name: 'PostgreSQL', usedIn: ['QuantTrade'] },
       { name: 'MongoDB', usedIn: ['Veri Bounty'] },
       { name: 'Supabase', usedIn: ['Codekick'] },
-      { name: 'OpenCV', usedIn: ['DVR/NVR tool'] },
-      { name: 'FFmpeg', usedIn: ['DVR/NVR tool'] },
+      { name: 'Electron', usedIn: ['STOIC'] },
       { name: 'Gemini API', usedIn: ['Veri Bounty', 'Codekick'] },
     ],
   },

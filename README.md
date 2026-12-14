@@ -31,7 +31,7 @@ Conventions:
 
 - Set `repo` or `live` to `null` to hide that link.
 - For data you do not have yet, write `[PLACEHOLDER]` with a `// TODO` comment. `npm run build` refuses to build while a TODO remains, so a placeholder can never ship.
-- A project's `poster` is one of `slick`, `vault`, `lens` or `signpost`. To add a fifth project, draw a new poster component in `src/components/posters/` and register it in `index.js`.
+- A project's `poster` is one of `candles`, `vault`, `cairn` or `signpost`. To add a fifth project, draw a new poster component in `src/components/posters/` and register it in `index.js`.
 
 ### Live numbers
 
